@@ -1,6 +1,7 @@
 const form = document.getElementById("form")
 const input = document.getElementById("input")
 const list = document.querySelector("#list")
+const sisa = document.getElementById("sisa")
 
 const tasks = []
 
@@ -19,13 +20,15 @@ function displayTask(list) {
         const li = document.createElement("li")
         const button = document.createElement("button")
         button.textContent = "X"
-        
         button.classList.add("hapus")
+        
         li.textContent = task
         button.dataset.key = index 
         li.appendChild(button)
         list.appendChild(li)
     })
+
+    sisa.textContent = "Sisa: " + tasks.length + " tugas"
 }
 
 
