@@ -31,9 +31,9 @@ function displayTask() {
         checkbox.classList.add("centang")
         checkbox.dataset.key = index
 
-        const span = document.createElement("span")
-        span.textContent = task.text
-        span.classList.toggle("selesai", task.boolean)
+        const done = document.createElement("done")
+        done.textContent = task.text
+        done.classList.toggle("selesai", task.boolean)
 
         const li = document.createElement("li")
         const button = document.createElement("button")
@@ -42,7 +42,7 @@ function displayTask() {
         button.dataset.key = index 
 
         li.appendChild(checkbox)
-        li.appendChild(span)
+        li.appendChild(done)
         li.appendChild(button)
         list.appendChild(li)
     })
