@@ -4,36 +4,43 @@ const list = document.querySelector("#list")
 const sisa = document.getElementById("sisa")
 const filterBox = document.querySelector("#filter")
 
-const tasks = []
+let tasks = JSON.parse(localStorage.getItem("tasks"))
 let filter = "semua"
 
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks))
+}
+
 function addTask(name){
-    tasks.push({ text : name, boolean : false })
+    tasks.push({ text : name, isDone : false })
+    saveTasks()
 }
 
 function deleteTask(index) {
     tasks.splice(index, 1)
+    saveTasks()
 }
 
 function toggleTask(index) {
-    tasks[index].boolean = !tasks[index].boolean
+    tasks[index].isDone = !tasks[index].isDone
+    saveTasks()
 }
 
 function displayTask() {
     list.innerHTML = ""
 
     tasks.forEach((task, index) => {
-        if (filter === "aktif" && task.boolean) return
-        if (filter === "selesai" && !task.boolean) return
+        if (filter === "aktif" && task.isDone) return
+        if (filter === "selesai" && !task.isDone) return
         const checkbox = document.createElement("input")
         checkbox.type = "checkbox"
-        checkbox.checked = task.boolean
+        checkbox.checked = task.isDone
         checkbox.classList.add("centang")
         checkbox.dataset.key = index
 
-        const done = document.createElement("done")
-        done.textContent = task.text
-        done.classList.toggle("selesai", task.boolean)
+        const span = document.createElement("span")
+        span.textContent = task.text
+        span.classList.toggle("selesai", task.isDone)
 
         const li = document.createElement("li")
         const button = document.createElement("button")
@@ -42,12 +49,12 @@ function displayTask() {
         button.dataset.key = index 
 
         li.appendChild(checkbox)
-        li.appendChild(done)
+        li.appendChild(span)
         li.appendChild(button)
         list.appendChild(li)
     })
 
-    const belumSelesai = tasks.filter((task) => !task.boolean).length
+    const belumSelesai = tasks.filter((task) => !task.isDone).length
     sisa.textContent = "Sisa: " + belumSelesai + " tugas"
 }
 
@@ -58,6 +65,7 @@ form.addEventListener("submit", (event) => {
     const name = input.value.trim()
     addTask(name)
     displayTask()
+
     input.value = ""
 })
 
@@ -84,3 +92,5 @@ filterBox.addEventListener("click", (event) => {
     filter = choice
     displayTask() 
 })
+
+displayTask()
