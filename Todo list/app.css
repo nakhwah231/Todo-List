@@ -1,0 +1,23 @@
+h1 {
+    text-align: center;
+}
+
+body {
+    background-color: bisque;
+}
+.selesai {
+    text-decoration: line-through;
+    color: gray;
+}
+li {
+    border: 2px solid green;
+    padding: 2px;
+    display: flex;
+    background-color: aqua;
+    gap: 8px;
+    justify-content: space-around;
+    margin: 10px;
+}
+.hapus {
+    margin-left: auto;
+}
